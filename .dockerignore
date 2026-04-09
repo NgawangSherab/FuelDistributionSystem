@@ -1,0 +1,13 @@
+.DS_Store
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+backend/.venv/
+frontend/node_modules/
+frontend/dist/
+postgres_data/
+*.log

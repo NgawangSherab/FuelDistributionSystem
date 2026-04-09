@@ -1,0 +1,40 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE: ""
+    container_name: nfdms-app
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-nfdms}:${POSTGRES_PASSWORD:-nfdms_dev_password}@postgres:5432/${POSTGRES_DB:-nfdms}
+      JWT_SECRET: ${JWT_SECRET:-change-me-for-production}
+      QR_SECRET: ${QR_SECRET:-change-me-for-production}
+      DEFAULT_INITIAL_PASSWORD: ${DEFAULT_INITIAL_PASSWORD:-NFDMS@2026!}
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:8000}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8000}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:18.3-alpine
+    container_name: nfdms-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-nfdms}
+      POSTGRES_USER: ${POSTGRES_USER:-nfdms}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nfdms_dev_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nfdms} -d ${POSTGRES_DB:-nfdms}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

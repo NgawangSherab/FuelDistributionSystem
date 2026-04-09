@@ -1,0 +1,18 @@
+{
+  "name": "nfdms",
+  "version": "2.0.0",
+  "description": "National Fuel Distribution Management System monorepo",
+  "private": true,
+  "scripts": {
+    "frontend:install": "npm --prefix frontend install",
+    "frontend:dev": "npm --prefix frontend run dev",
+    "frontend:build": "npm --prefix frontend run build"
+  },
+  "keywords": [
+    "fuel-distribution",
+    "react",
+    "fastapi",
+    "postgres"
+  ],
+  "license": "UNLICENSED"
+}
